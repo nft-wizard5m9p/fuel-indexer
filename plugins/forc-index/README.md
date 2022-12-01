@@ -33,5 +33,5 @@ forc index start --background
 Deploy a given index project to a particular endpoint
 
 ```bash
-forc index deploy --url https://index.swaysway.io --manifest my-index.manifest.yaml
+forc index deploy --url https://index.swaysway.io --manifest my_index.manifest.yaml
 ```

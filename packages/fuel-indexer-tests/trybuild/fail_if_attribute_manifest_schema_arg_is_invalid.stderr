@@ -1,25 +1,25 @@
-error: custom attribute panicked
- --> ../fuel-indexer-tests/trybuild/fail_if_attribute_schema_arg_is_invalid.rs
+error: Could not open schema file "$DIR/schema.graphql" Os { code: 2, kind: NotFound, message: "No such file or directory" }
+ --> trybuild/fail_if_attribute_manifest_schema_arg_is_invalid.rs
   |
-  | #[indexer(manifest = "packages/fuel-indexer-tests/trybuild/bad_simple_wasm_graphql.yaml")]
-  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  | #[indexer(manifest = "packages/fuel-indexer-tests/trybuild/invalid_schema_simple_wasm.yaml")]
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   |
-  = help: message: Failed to parse GraphQL schema.: ParseError(Syntax { message: " --> 1:1\n  |\n1 | namespace: test_namespace\n  | ^---\n  |\n  = expected type_system_definition", start: Pos(1:1), end: None })
+  = note: this error originates in the attribute macro `indexer` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 error[E0432]: unresolved import `fuels::traits`
- --> ../fuel-indexer-tests/trybuild/fail_if_attribute_schema_arg_is_invalid.rs
+ --> trybuild/fail_if_attribute_manifest_schema_arg_is_invalid.rs
   |
   |     use fuels::{core::codec::ABIEncoder, traits::Tokenizable};
   |                                          ^^^^^^ could not find `traits` in `fuels`
 
 error[E0422]: cannot find struct, variant or union type `SomeEvent` in this scope
- --> ../fuel-indexer-tests/trybuild/fail_if_attribute_schema_arg_is_invalid.rs
+ --> trybuild/fail_if_attribute_manifest_schema_arg_is_invalid.rs
   |
   |     let s = SomeEvent {
   |             ^^^^^^^^^ not found in this scope
 
 error[E0433]: failed to resolve: use of undeclared type `Consensus`
- --> ../fuel-indexer-tests/trybuild/fail_if_attribute_schema_arg_is_invalid.rs
+ --> trybuild/fail_if_attribute_manifest_schema_arg_is_invalid.rs
   |
   |         consensus: Consensus::default(),
   |                    ^^^^^^^^^ use of undeclared type `Consensus`
@@ -37,7 +37,7 @@ help: consider importing one of these items
      and 1 other candidate
 
 error[E0433]: failed to resolve: use of undeclared type `Transaction`
- --> ../fuel-indexer-tests/trybuild/fail_if_attribute_schema_arg_is_invalid.rs
+ --> trybuild/fail_if_attribute_manifest_schema_arg_is_invalid.rs
   |
   |             transaction: Transaction::default(),
   |                          ^^^^^^^^^^^ use of undeclared type `Transaction`
@@ -55,7 +55,7 @@ help: consider importing one of these items
      and 4 other candidates
 
 error[E0560]: struct `fuel_indexer_utils::prelude::fuel::Header` has no field named `output_messages_count`
- --> ../fuel-indexer-tests/trybuild/fail_if_attribute_schema_arg_is_invalid.rs
+ --> trybuild/fail_if_attribute_manifest_schema_arg_is_invalid.rs
   |
   |             output_messages_count: 1,
   |             ^^^^^^^^^^^^^^^^^^^^^ `fuel_indexer_utils::prelude::fuel::Header` does not have this field
@@ -63,7 +63,7 @@ error[E0560]: struct `fuel_indexer_utils::prelude::fuel::Header` has no field na
   = note: available fields are: `message_receipt_count`, `message_receipt_root`
 
 error[E0560]: struct `fuel_indexer_utils::prelude::fuel::Header` has no field named `output_messages_root`
- --> ../fuel-indexer-tests/trybuild/fail_if_attribute_schema_arg_is_invalid.rs
+ --> trybuild/fail_if_attribute_manifest_schema_arg_is_invalid.rs
   |
   |             output_messages_root: [0u8; 32].into(),
   |             ^^^^^^^^^^^^^^^^^^^^ `fuel_indexer_utils::prelude::fuel::Header` does not have this field
@@ -71,7 +71,7 @@ error[E0560]: struct `fuel_indexer_utils::prelude::fuel::Header` has no field na
   = note: available fields are: `message_receipt_count`, `message_receipt_root`
 
 error[E0308]: mismatched types
-  --> ../fuel-indexer-tests/trybuild/fail_if_attribute_schema_arg_is_invalid.rs
+  --> trybuild/fail_if_attribute_manifest_schema_arg_is_invalid.rs
    |
    |                     data: bytes,
    |                           ^^^^^ expected `Option<Vec<u8>>`, found `Vec<u8>`
@@ -84,13 +84,13 @@ help: try wrapping the expression in `Some`
    |                           +++++     +
 
 error[E0063]: missing field `producer` in initializer of `fuel_indexer_utils::prelude::BlockData`
- --> ../fuel-indexer-tests/trybuild/fail_if_attribute_schema_arg_is_invalid.rs
+ --> trybuild/fail_if_attribute_manifest_schema_arg_is_invalid.rs
   |
   |     let data: Vec<BlockData> = vec![BlockData {
   |                                     ^^^^^^^^^ missing `producer`
 
 error[E0425]: cannot find function `handle_events` in this scope
- --> ../fuel-indexer-tests/trybuild/fail_if_attribute_schema_arg_is_invalid.rs
+ --> trybuild/fail_if_attribute_manifest_schema_arg_is_invalid.rs
   |
   |     handle_events(ptr, len);
   |     ^^^^^^^^^^^^^ not found in this scope

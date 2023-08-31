@@ -70,57 +70,25 @@ lazy_static! {
         "Identity"
     ]);
 
-    /// Fuel-specific receipt-related type names.
-    pub static ref FUEL_PRIMITIVES: HashSet<&'static str> = HashSet::from([
-        "BlockData",
-        "Call",
-        "Log",
-        "LogData",
-        "MessageOut",
-        "Panic",
-        "Return",
-        "Revert",
-        "ScriptResult",
-        "Transfer",
-        "TransferOut",
-        "Mint",
-        "Burn",
-    ]);
-
-    /// ABI types not allowed in the contract ABI.
-    pub static ref DISALLOWED_ABI_JSON_TYPES: HashSet<&'static str> = HashSet::from([]);
-
     /// Sway ABI types we don't support and won't in the near future.
     pub static ref IGNORED_ABI_JSON_TYPES: HashSet<&'static str> =
         HashSet::from(["()", "struct Vec"]);
 
-    /// Generic Sway ABI types.
-    pub static ref GENERIC_TYPES: HashSet<&'static str> = HashSet::from([
-        "generic T",
-        "raw untyped ptr",
-        "struct RawVec",
-        "struct Vec"
-    ]);
-
     /// Fuel VM receipt-related types.
     pub static ref FUEL_RECEIPT_TYPES: HashSet<&'static str> = HashSet::from([
+        "Burn",
         "Call",
         "Log",
         "LogData",
         "MessageOut",
+        "Mint",
         "Panic",
         "Return",
         "Revert",
         "ScriptResult",
         "Transfer",
         "TransferOut",
-        "Mint",
-        "Burn",
     ]);
-
-    /// Set of Rust primitive types.
-    pub static ref RUST_PRIMITIVES: HashSet<&'static str> =
-        HashSet::from(["u8", "u16", "u32", "u64", "bool", "String"]);
 
     /// Set of types that should be copied instead of referenced.
     pub static ref COPY_TYPES: HashSet<&'static str> = HashSet::from([
@@ -143,8 +111,25 @@ lazy_static! {
         "Virtual",
     ]);
 
+    /// Fuel-specific receipt-related type names.
+    pub static ref FUEL_PRIMITIVES: HashSet<&'static str> = HashSet::from([
+        "BlockData",
+        "Call",
+        "Log",
+        "LogData",
+        "MessageOut",
+        "Panic",
+        "Return",
+        "Revert",
+        "ScriptResult",
+        "Transfer",
+        "TransferOut",
+        "Mint",
+        "Burn",
+    ]);
+
     /// Type names that are not allowed in GraphQL schema.
-    pub static ref DISALLOWED_OBJECT_NAMES: HashSet<&'static str> = HashSet::from([
+    pub static ref RESERVED_TYPEDEF_NAMES: HashSet<&'static str> = HashSet::from([
         // Scalars.
         "Address",
         "AssetId",
@@ -185,28 +170,57 @@ lazy_static! {
         // Imports for transaction fields.
         // https://github.com/FuelLabs/fuel-indexer/issues/286
         "BlockData",
+        "Burn",
         "BytecodeLength",
         "BytecodeWitnessIndex",
+        "Call",
         "FieldTxPointer",
         "GasLimit",
         "GasPrice",
         "Inputs",
         "Log",
+        "Log",
+        "LogData",
         "LogData",
         "Maturity",
         "MessageId",
+        "MessageOut",
+        "Mint",
         "Outputs",
+        "Panic",
         "ReceiptsRoot",
+        "Return",
+        "Revert",
         "Script",
         "ScriptData",
+        "ScriptResult",
         "ScriptResult",
         "StorageSlots",
         "TransactionData",
         "Transfer",
+        "Transfer",
+        "TransferOut",
         "TransferOut",
         "TxFieldSalt",
         "TxFieldScript",
         "TxId",
         "Witnesses",
     ]);
+
+
+    /// ABI types not allowed in the contract ABI.
+    pub static ref DISALLOWED_ABI_JSON_TYPES: HashSet<&'static str> = HashSet::from([]);
+
+    /// Generic Sway ABI types.
+    pub static ref GENERIC_TYPES: HashSet<&'static str> = HashSet::from([
+        "generic T",
+        "raw untyped ptr",
+        "struct RawVec",
+        "struct Vec"
+    ]);
+
+    /// Set of Rust primitive types.
+    pub static ref RUST_PRIMITIVES: HashSet<&'static str> =
+        HashSet::from(["u8", "u16", "u32", "u64", "bool", "String"]);
+
 }
